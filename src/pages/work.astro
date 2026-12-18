@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { architectures } from '../data/site';
+---
+<Layout title="Systems — AETHER® AI Engineering Studio">
+  <section class="pb-24 pt-40">
+    <div class="mx-auto max-w-6xl px-5">
+      <p class="eyebrow text-center text-cyan-300">Selected systems</p>
+      <h1 class="display mx-auto mt-6 max-w-4xl text-center text-6xl md:text-8xl">Proof, measured in <span class="gradient-text">production</span></h1>
+      <div class="mt-16 space-y-4">
+        {architectures.map(a => (
+          <article class="glass reveal rounded-[28px] p-8 md:p-10">
+            <p class="eyebrow text-cyan-300">{a.label}</p>
+            <h2 class="display mt-3 max-w-3xl text-4xl">{a.title}</h2>
+            <p class="mt-4 max-w-3xl text-lg leading-relaxed text-mist">{a.desc}</p>
+            <dl class="mt-8 grid gap-4 border-t border-white/10 pt-7 sm:grid-cols-3">
+              {a.metrics.map(([v, l]) => <div><dd class="display gradient-text text-4xl">{v}</dd><dt class="mt-1 text-sm text-mist">{l}</dt></div>)}
+            </dl>
+          </article>
+        ))}
+      </div>
+      <p class="mt-8 text-center font-mono text-xs text-slate-500">CLIENT NAMES UNDER NDA · REFERENCES AVAILABLE ON A CALL</p>
+    </div>
+  </section>
+</Layout>

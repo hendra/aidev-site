@@ -1,0 +1,40 @@
+---
+const links = [
+  { href: '/#capabilities', label: 'Capabilities' },
+  { href: '/#systems', label: 'Systems' },
+  { href: '/#results', label: 'Results' },
+  { href: '/#pricing', label: 'Pricing' },
+  { href: '/#faq', label: 'FAQ' },
+];
+---
+<header class="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+  <div class="glass mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full py-2 pl-5 pr-2 shadow-2xl shadow-black/40">
+    <a href="/" class="flex items-center gap-3" aria-label="Aether home">
+      <span class="relative grid h-9 w-9 place-items-center rounded-full border border-cyan-300/60">
+        <span class="h-2.5 w-2.5 rounded-full bg-cyan-300 shadow-[0_0_14px_#22D3EE]"></span>
+        <span class="absolute inset-0 rounded-full border border-violet-400/40 [transform:rotateX(65deg)]"></span>
+      </span>
+      <span class="display text-xl tracking-[0.08em]">AETHER<sup class="text-[9px] text-cyan-300">®</sup></span>
+    </a>
+    <nav class="hidden items-center gap-8 text-sm font-medium text-slate-300 md:flex" aria-label="Primary">
+      {links.map(l => <a class="transition hover:text-white" href={l.href}>{l.label}</a>)}
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="/#contact" class="btn btn-primary hidden !px-5 !py-2.5 text-sm sm:inline-flex">Start a project ↗</a>
+      <button id="menu-btn" class="grid h-11 w-11 place-items-center rounded-full border border-white/20 text-xl md:hidden" aria-label="Open menu" aria-expanded="false">≡</button>
+    </div>
+  </div>
+  <nav id="mobile-menu" class="glass mx-auto mt-2 hidden max-w-6xl rounded-3xl p-5 md:hidden" aria-label="Mobile">
+    {links.map(l => <a class="block py-3 text-2xl font-semibold" href={l.href}>{l.label}</a>)}
+    <a href="/#contact" class="btn btn-primary mt-3 w-full">Start a project ↗</a>
+  </nav>
+</header>
+<script>
+  const btn = document.getElementById('menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.add('hidden')));
+</script>

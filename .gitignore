@@ -1,0 +1,41 @@
+# Build output
+dist/
+
+# Generated types
+.astro/
+
+# Dependencies
+node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Environment variables (includes .dev.vars for Cloudflare)
+.env
+.env.*
+.env.production
+.dev.vars
+!.env.example
+
+# Deployment adapters & local runtimes
+.wrangler/
+.vercel/
+.netlify/
+
+# Cache & TypeScript
+.eslintcache
+.cache/
+*.tsbuildinfo
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.code-workspace
